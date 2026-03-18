@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ceph Object Viewer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-section">
+                <svg class="ceph-logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="45" fill="none" stroke="#ef5c55" stroke-width="3"/>
+                    <circle cx="30" cy="50" r="8" fill="#ef5c55"/>
+                    <circle cx="50" cy="50" r="8" fill="#ef5c55"/>
+                    <circle cx="70" cy="50" r="8" fill="#ef5c55"/>
+                    <path d="M 30 50 Q 40 30 50 50" stroke="#ef5c55" stroke-width="2" fill="none"/>
+                    <path d="M 50 50 Q 60 30 70 50" stroke="#ef5c55" stroke-width="2" fill="none"/>
+                </svg>
+                <h1>Ceph Object Viewer</h1>
+            </div>
+            <p class="subtitle">Explore Ceph objects and their disk locations</p>
+        </header>
+
+        <div class="input-section">
+            <div class="input-group">
+                <label for="nodeIp">Node IP Address *</label>
+                <input type="text" id="nodeIp" placeholder="e.g., 192.168.1.100" required>
+            </div>
+            <div class="input-group">
+                <label for="objectId">Object ID (Optional)</label>
+                <input type="text" id="objectId" placeholder="e.g., 200.00000005">
+            </div>
+            <button id="fetchBtn" class="btn-primary">Fetch Objects</button>
+        </div>
+
+        <div id="loading" class="loading hidden">
+            <div class="spinner"></div>
+            <p>Connecting to Ceph cluster...</p>
+        </div>
+
+        <div id="error" class="error-message hidden"></div>
+
+        <div id="results" class="results-section hidden">
+            <div class="results-header">
+                <h2>Objects Found</h2>
+                <button id="downloadOffsetBtn" class="btn-download">
+                    📥 Download Offset Data
+                </button>
+            </div>
+            
+            <div id="metadataPool" class="pool-section">
+                <h3 class="pool-header">
+                    <span class="pool-icon">📦</span>
+                    cephfs_metadata
+                    <span class="object-count" id="metadataCount"></span>
+                </h3>
+                <div id="metadataObjects" class="objects-list"></div>
+            </div>
+
+            <div id="dataPool" class="pool-section">
+                <h3 class="pool-header">
+                    <span class="pool-icon">💾</span>
+                    cephfs_data
+                    <span class="object-count" id="dataCount"></span>
+                </h3>
+                <div id="dataObjects" class="objects-list"></div>
+            </div>
+        </div>
+
+        <div id="objectDetails" class="object-details hidden">
+            <div class="details-header">
+                <h2>Object Details</h2>
+                <button id="closeDetails" class="btn-close">✕</button>
+            </div>
+            <div id="detailsContent"></div>
+        </div>
+
+        <!-- Progress Modal -->
+        <div id="progressModal" class="progress-modal hidden">
+            <div class="progress-content">
+                <h2>Fetching Offset Data</h2>
+                <p class="progress-warning">⚠️ It is recommended not to read any object right now because only one read is allowed at a time</p>
+                <div class="progress-info">
+                    <div id="progressText">Initializing...</div>
+                    <div id="progressStats">0 / 0 objects processed</div>
+                </div>
+                <div class="progress-bar-container">
+                    <div id="progressBar" class="progress-bar"></div>
+                </div>
+                <div id="progressStatus" class="progress-status"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
